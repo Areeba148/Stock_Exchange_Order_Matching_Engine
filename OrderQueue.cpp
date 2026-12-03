@@ -27,6 +27,10 @@ bool OrderQueue::isEmpty() {
 
 // Insert order at rear
 void OrderQueue::enqueue(Order* order) {
+    if (order == nullptr) {
+        return;
+    }
+
     Node* newNode = new Node(order);
 
     if (isEmpty()) {
