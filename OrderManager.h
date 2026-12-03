@@ -24,6 +24,8 @@ public:
     ~OrderManager();
 
     void restoreOrder(Order* order);
+void saveOrders();
+void loadOrders(const std::vector<User*>& users);
 
     void placeBuyOrder(
         User* user,
