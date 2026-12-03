@@ -125,3 +125,31 @@ Order* OrderManager::findOrderInAllOrders(int orderID) {
 
     return nullptr;
 }
+// Save all orders to file
+void OrderManager::saveOrders() {
+
+    ofstream file("orders.txt", ios::out | ios::trunc);
+
+    if (!file.is_open()) {
+        cout << "Could Not Open Orders File!" << endl;
+        return;
+    }
+
+    for (Order* order : allOrders) {
+
+        if (order == nullptr || order->getUser() == nullptr) {
+            continue;
+        }
+
+        file << order->getOrderID() << "|"
+             << order->getUser()->getUserID() << "|"
+             << (order->type == OrderType::BUY ? "BUY" : "SELL") << "|"
+             << order->getPrice() << "|"
+             << order->getShares() << "|"
+             << order->getRemainingShares() << "|"
+             << order->getSequenceNumber() << "|"
+             << order->isActive() << "\n";
+    }
+
+    file.close();
+}
