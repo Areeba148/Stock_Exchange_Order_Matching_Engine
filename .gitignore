@@ -1,1 +1,10 @@
+<<<<<<< HEAD
 Stock_Exchange_Order_Matching_Engine
+=======
+.vs/
+*.exe
+*.obj
+*.o
+*.ilk
+*.pdb
+>>>>>>> db85be9438fec418b75620b1ee1253e4072e39c9
