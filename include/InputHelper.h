@@ -1,60 +1,124 @@
+
 #pragma once
 #include <iostream>
 #include <string>
+#include <cctype>
+#include <cmath>
+#include <limits>
+#include <stdexcept>
 #include <cstdlib>
 using namespace std;
 
-inline string readLine(const string& prompt) {
-    string s;
-    cout << prompt;
-    if (!getline(cin, s)) {            // input closed (Ctrl+Z)
-        cout << "\nInput closed. Exiting.\n";
-        exit(0);
-    }
-    return s;
+// Convert String to Lowercase
+inline string toLower(string str) {
+    for (char& c : str) { c = tolower(c); }
+    return str;
 }
 
-// Converts text to a double. Returns false if it is not a valid number.
-inline bool parseDouble(const string& s, double& value) {
-    if (s.empty()) return false;
-    char* end;
-    value = strtod(s.c_str(), &end);
-    if (*end != '\0') return false;            // letters or symbols found
-    if (value != value || value > 1e12) return false;   // nan or too big
-    return true;
+// Remove leading/trailing whitespace Helper Function
+inline string trimString(const string& s) {
+    size_t start = 0, end = s.size();
+    while (start < end && isspace(static_cast<unsigned char>(s[start]))) start++;
+    while (end > start && isspace(static_cast<unsigned char>(s[end - 1]))) end--;
+    return s.substr(start, end - start);
 }
 
-inline int readInt(const string& prompt, int minVal, int maxVal) {
+// Numeric Input Validation
+inline int readInt(const string& prompt,
+    int minVal = numeric_limits<int>::min(),
+    int maxVal = numeric_limits<int>::max()) {
+    string line;
     while (true) {
-        string s = readLine(prompt);
-        if (s.empty()) { cout << "Input cannot be empty!\n"; continue; }
-        char* end;
-        long v = strtol(s.c_str(), &end, 10);
-        if (*end != '\0') { cout << "Please enter a whole number!\n"; continue; }
-        if (v < minVal || v > maxVal) {
-            cout << "Enter a number between " << minVal << " and " << maxVal << "!\n";
+        cout << prompt;
+        if (!getline(cin, line)) throw runtime_error("Input stream closed");
+        line = trimString(line);
+        if (line.empty()) {
+            cout << "Input cannot be empty.\n";
             continue;
         }
-        return (int)v;
+        try {
+            size_t pos = 0;
+            int value = stoi(line, &pos);
+            if (pos != line.size()) {
+                cout << "Please enter a valid whole number.\n";
+                continue;
+            }
+            if (value < minVal || value > maxVal) {
+                cout << "Value must be between " << minVal << " and " << maxVal << ".\n";
+                continue;
+            }
+            return value;
+        }
+        catch (const exception&) {
+            cout << "Please enter a valid whole number.\n";
+        }
     }
 }
 
-// Amount must be greater than 0
-inline double readAmount(const string& prompt) {
-    double v;
+// Double Input Validation
+inline double readDouble(const string& prompt,
+    double minVal = -numeric_limits<double>::max(),
+    double maxVal = numeric_limits<double>::max()) {
+    string line;
     while (true) {
-        if (parseDouble(readLine(prompt), v) && v > 0) return v;
-        cout << "Enter a valid positive number!\n";
+        cout << prompt;
+        if (!getline(cin, line)) throw runtime_error("Input stream closed");
+        line = trimString(line);
+        if (line.empty()) {
+            cout << "Input cannot be empty.\n";
+            continue;
+        }
+        try {
+            size_t pos = 0;
+            double value = stod(line, &pos);
+            if (pos != line.size() || !isfinite(value)) {
+                cout << "Please enter a valid number.\n";
+                continue;
+            }
+            if (value < minVal || value > maxVal) {
+                cout << "Value must be between " << minVal << " and " << maxVal << ".\n";
+                continue;
+            }
+            return value;
+        }
+        catch (const exception&) {
+            cout << "Please enter a valid number.\n";
+        }
     }
 }
 
-// Balance can be 0 or more. Pressing Enter gives 0.
-inline double readBalance(const string& prompt) {
-    double v;
-    while (true) {
-        string s = readLine(prompt);
-        if (s.empty()) return 0.0;
-        if (parseDouble(s, v) && v >= 0) return v;
-        cout << "Enter a valid number (0 or more)!\n";
-    }
+// Round to 4 decimals
+inline double roundTo4(double v) {
+    return round(v * 10000.0) / 10000.0;
+}
+
+// Price must be > 0
+inline double enterPrice(double& price) {
+    price = roundTo4(readDouble("Enter Price: ", 0.0001, 1000000.0));
+    return price;
+}
+
+// Shares must be at least 1
+inline int enterShares(int& shares) {
+    shares = readInt("Enter Shares: ", 1, 1000000);
+    return shares;
+}
+
+// Money amounts for deposit/withdraw
+inline double enterAmount(const string& prompt) {
+    return roundTo4(readDouble(prompt, 0.0001, 1000000000.0));
+}
+
+// Custom Minimum Function
+template <typename T>
+inline T minimum(const T a, const T b) {
+    return (a < b) ? a : b;
+}
+
+// Custom Swap Function
+template <typename T>
+inline void swapItems(T& a, T& b) {
+    T temp = a;
+    a = b;
+    b = temp;
 }
