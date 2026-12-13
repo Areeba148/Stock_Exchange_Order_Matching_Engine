@@ -1,7 +1,7 @@
 #pragma once
 #include <iostream>
+#include "order.h"
 using namespace std;
-// Order
 
 class Trade{
     private:

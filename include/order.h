@@ -1,35 +1,26 @@
-
-#ifndef ORDER_H
-#define ORDER_H
-
+#pragma once
 #include <iostream>
 #include <stdexcept>
-
-class User;
+#include "user.h"
+using namespace std;
 
 enum class OrderType {
     BUY,
     SELL
 };
-
 class Order {
 private:
     int orderID;
     User* user;
-
     double price;
     int shares;
     int remainingShares;
-
     int sequenceNumber;
     bool active;
-
     static int idCounter;
     static int sequenceCounter;
-
 public:
     OrderType type;
-
     Order(User* user, OrderType type, double price, int shares)
         : user(user),
           type(type),
@@ -39,7 +30,6 @@ public:
           orderID(idCounter++),
           remainingShares(shares),
           active(true) {}
-
     Order(User* user, OrderType type, double price, int shares,
           int id, int sequence, int remaining, bool isActive)
         : user(user),
@@ -50,45 +40,33 @@ public:
           orderID(id),
           remainingShares(remaining),
           active(isActive) {
-
-        if (idCounter <= id)
-            idCounter = id + 1;
-
-        if (sequenceCounter <= sequence)
-            sequenceCounter = sequence + 1;
+        if (idCounter <= id){ idCounter = id + 1; }
+        if (sequenceCounter <= sequence){ sequenceCounter = sequence + 1; }
     }
-
     bool isActive() const {
         return active == true;
     }
-
     void reduceShares(int decShares) {
-        if (decShares > remainingShares || decShares <= 0) {
-            throw std::runtime_error(
-                "Reduced Share Amount must not be greater than Remaining Shares!"
-            );
+        if(decShares > remainingShares || decShares <= 0){
+            cout<<"Reduced Share Amount must not be greater than Remaining Shares!\n";
+            return;
         }
         remainingShares -= decShares;
+        // If Remaining Shares is 0, Mark Order as Inactive
+        if(remainingShares == 0){
+            active = false;
+        }
     }
-
     void cancelOrder() {
         active = false;
     }
-
     void displayOrder() const {
-        std::cout << "Order ID: "
-                  << (type == OrderType::BUY ? "B" : "S")
-                  << orderID << std::endl;
-
-        std::cout << "Type: "
-                  << (type == OrderType::BUY ? "BUY" : "SELL")
-                  << std::endl;
-
-        std::cout << "Price: " << price << std::endl;
-        std::cout << "Original Shares: " << shares << std::endl;
-        std::cout << "Remaining Shares: " << remainingShares << std::endl;
+        cout<<"Order ID: "<<(type == OrderType::BUY ? "B" : "S")<<orderID<<endl;
+        cout<<"Type: "<<(type == OrderType::BUY ? "BUY" : "SELL")<<endl;
+        cout<<"Price: "<<price<<endl;
+        cout<<"Original Shares: "<<shares<<endl;
+        cout<<"Remaining Shares: "<<remainingShares<<endl;
     }
-
     int getOrderID() const { return orderID; }
     double getPrice() const { return price; }
     int getRemainingShares() const { return remainingShares; }
@@ -96,5 +74,3 @@ public:
     int getShares() const { return shares; }
     User* getUser() const { return user; }
 };
-
-#endif

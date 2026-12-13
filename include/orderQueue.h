@@ -1,50 +1,35 @@
-#ifndef ORDER_QUEUE_H
-#define ORDER_QUEUE_H
-
-#include "Order.h"
+#pragma once
 #include <iostream>
 #include <stdexcept>
+#include "order.h"
+using namespace std;
 
 class OrderQueue {
 private:
     struct Node {
         Order* order;
         Node* next;
-
         Node(Order* order) : order(order), next(nullptr) {}
     };
-
     Node* front;
     Node* rear;
-
 public:
     OrderQueue() {
         front = rear = nullptr;
     }
-
     ~OrderQueue() {
         while (!isEmpty()) {
-            try {
-                dequeue();
-            }
-            catch (std::runtime_error& e) {
-                std::cout << "Error Occured: "
-                          << e.what() << std::endl;
-            }
+            dequeue();
         }
     }
-
     bool isEmpty() {
         return front == nullptr;
     }
-
     void enqueue(Order* order) {
         if (order == nullptr) {
             return;
         }
-
         Node* newNode = new Node(order);
-
         if (isEmpty()) {
             front = rear = newNode;
         }
@@ -53,24 +38,18 @@ public:
             rear = newNode;
         }
     }
-
     Order* dequeue() {
         if (isEmpty()) {
-            throw std::runtime_error("OrderQueue is Empty!\n");
+            cout<<"Queue is Empty!\n";
+            return nullptr;
         }
-
         Node* temp = front;
         Order* result = temp->order;
-
         front = front->next;
-
         if (front == nullptr) {
             rear = nullptr;
         }
-
         delete temp;
         return result;
     }
 };
-
-#endif

@@ -1,7 +1,8 @@
 #pragma once
 #include <iostream>
 #include <cstdlib>
-#include <trade.h>
+#include <cstdio>
+#include "trade.h"
 using namespace std;
 
 class TradeLog{
@@ -24,7 +25,7 @@ class TradeLog{
         while(head != nullptr){
             temp = head;
             head = head->next;
-            delete = temp->trade; // Deletes the Object as well
+            delete temp->trade; // Deletes the Object as well
             delete temp;
         }
     }

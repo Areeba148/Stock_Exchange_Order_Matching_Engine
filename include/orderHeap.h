@@ -1,7 +1,8 @@
 #pragma once
 #include <iostream>
+#include "order.h"
+#include "inputHelper.h"
 using namespace std;
-// Order, OrderType, Helper(swapItems)
 
 class OrderHeap {
     private:
@@ -23,7 +24,7 @@ class OrderHeap {
     void resize() {
         capacity *= 2;
         Order** newHeap = new Order*[capacity];
-        for(int = 0; i < heapSize; i++){
+        for(int i = 0; i < heapSize; i++){
             newHeap[i] = heap[i];
         }
         delete[] heap;
@@ -43,8 +44,9 @@ class OrderHeap {
     ~OrderHeap(){ delete[] heap; }
     // Insert Inside Heap
     void insertOrder(Order* order){
-        if(heapSize == capacity)
+        if(heapSize == capacity){
             resize();
+        }
         heap[heapSize] = order;
         heapifyUp(heapSize);
         heapSize++;

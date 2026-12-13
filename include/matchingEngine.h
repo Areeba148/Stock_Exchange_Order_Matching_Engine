@@ -1,10 +1,13 @@
 #pragma once
 #include <iostream>
-#include <trade.h>
-#include <tradeLog.h>
-#include <orderHeap.h>
+#include "trade.h"
+#include "tradeLog.h"
+#include "orderHeap.h"
+#include "orderQueue.h"
+#include "hashTable.h"
+#include "order.h"
+#include "inputHelper.h"
 using namespace std;
-// OrderQueue, HashTable, Order, OrderType
 
 class MatchingEngine {
     private:
@@ -132,6 +135,6 @@ class MatchingEngine {
     }
     // Add Trade to TradeLog
     void addTrade(Trade* trade){
-        tradeLog->push_back(trade);
+        tradelog->push_back(trade);
     }
 };
