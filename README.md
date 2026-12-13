@@ -172,7 +172,7 @@ An incoming **SELL** order works the same way in reverse against the buy heap.
 |---|---|---|
 | 1 | User A places BUY 10 @ $100 | No SELL orders, so it rests in the buy heap |
 | 2 | User B places SELL 5 @ $95 | $100 >= $95: **trade of 5 shares at $100** (resting BUY's price) |
-| 3 | | A's BUY has 5 shares left and stays in the heap. B's SELL is fully filled |
+| 3 | Result | A's BUY has 5 shares left and stays in the heap. B's SELL is fully filled |
 
 ---
 
