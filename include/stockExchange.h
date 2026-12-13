@@ -41,7 +41,7 @@ class StockExchange{
                 amount = enterAmount("Enter Amount to Deposit: ");
                 try{
                     loggedInUser->userDeposit(amount);
-                    printf("%.4f Deposited! Balance: %.4f\n", amount, loggedInUser->getUserBal());
+                    printf("%.4f Deposited! \nBalance: %.4f\n", amount, loggedInUser->getUserBal());
                     saveData(users);
                 } catch(const runtime_error &e){
                     printf("Error Occured: %s", e.what());
@@ -51,7 +51,7 @@ class StockExchange{
                 amount = enterAmount("Enter Amount to Withdraw: ");
                 try{
                     loggedInUser->userWithdraw(amount);
-                    printf("%.4f Withdrawn! Balance: %.4f\n", amount, loggedInUser->getUserBal());
+                    printf("%.4f Withdrawn! \nBalance: %.4f\n", amount, loggedInUser->getUserBal());
                     saveData(users);
                 } catch(const runtime_error &e){
                     printf("Error Occured: %s", e.what());
