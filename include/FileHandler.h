@@ -8,7 +8,7 @@
 #include <cstdio>
 #include <iomanip>
 #include <stdexcept>
-#include "User1.h"          // the header that has User and UserLinkedList
+#include "user.h"          // the header that has User and UserLinkedList
 #include "InputHelper.h"    // the header that has trimString()
 using namespace std;
 

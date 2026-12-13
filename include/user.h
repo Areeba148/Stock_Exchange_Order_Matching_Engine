@@ -34,6 +34,7 @@ private:
     int userID;
     string name;
     string pass;
+    string pass;
     Account account;
     static int userCounter;
 public:
