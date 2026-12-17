@@ -1,0 +1,174 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="dHDeB1QrAeP__Ux2iCAC">
+    <mxGraphModel dx="3779" dy="2619" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Account&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;-balance : double&lt;hr size=&quot;1&quot;/&gt;+Account(double initializationAmount)&lt;br/&gt;+getBal() : double&lt;br/&gt;+deposit(double amount) : void&lt;br/&gt;+withdraw(double amount) : double" vertex="1">
+          <mxGeometry height="150" width="260" x="-209" y="-104" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;User&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;-userID : int&lt;br/&gt;-name : string&lt;br/&gt;-pass : string&lt;br/&gt;-salt : unsigned long long&lt;br/&gt;-account : Account&lt;br/&gt;-userCounter : int (static)&lt;hr size=&quot;1&quot;/&gt;+User(string name, string password, double balance)&lt;br/&gt;+User(int id, string name, string password, ...)&lt;br/&gt;+getUserID() : int&lt;br/&gt;+getName() : string&lt;br/&gt;+getUserBal() : double&lt;br/&gt;+userDeposit(double amount) : void&lt;br/&gt;+userWithdraw(double amount) : double&lt;br/&gt;+getSalt() : ull&lt;br/&gt;+checkPassword(string input) : bool&lt;br/&gt;+getPasswordHash() : string" vertex="1">
+          <mxGeometry height="290" width="280" x="-229" y="97" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;UserLinkedList&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;-head : Node*&lt;br/&gt;-tail : Node*&lt;hr size=&quot;1&quot;/&gt;+UserLinkedList()&lt;br/&gt;+empty() : bool&lt;br/&gt;+push_back(User*) : void&lt;br/&gt;+forEach(Function) : void&lt;br/&gt;+destruct() : void&lt;br/&gt;+~UserLinkedList()" vertex="1">
+          <mxGeometry height="180" width="240" x="-189" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;i&gt;&amp;lt;&amp;lt;global functions&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;GlobalFunctions&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;+main() : int&lt;br/&gt;+mainMenu(StockExchange&amp;, UserLinkedList&amp;) : void&lt;br/&gt;+createAccount(UserLinkedList&amp;) : void&lt;br/&gt;+login(UserLinkedList&amp;) : User*" vertex="1">
+          <mxGeometry height="145" width="290" x="-239" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;i&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;OrderType&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;BUY&lt;br/&gt;SELL" vertex="1">
+          <mxGeometry height="105" width="200" x="-149" y="-239" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Order&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;-orderID : int&lt;br/&gt;-user : User*&lt;br/&gt;-price : double&lt;br/&gt;-shares : int&lt;br/&gt;-remainingShares : int&lt;br/&gt;-sequenceNumber : int&lt;br/&gt;-active : bool&lt;br/&gt;-idCounter : int (static)&lt;br/&gt;-sequenceCounter : int (static)&lt;hr size=&quot;1&quot;/&gt;+Order(User*, OrderType, double, int)&lt;br/&gt;+isActive() : bool&lt;br/&gt;+reduceShares() : void&lt;br/&gt;+cancelOrder() : void&lt;br/&gt;+displayOrder() : void&lt;br/&gt;+getOrderID() : int&lt;br/&gt;+getPrice() : double&lt;br/&gt;+getRemainingShares() : int&lt;br/&gt;+getSequenceNumber() : int&lt;br/&gt;+getUser() : User*" vertex="1">
+          <mxGeometry height="335" width="270" x="155.5" y="-247" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;OrderQueue&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;-front : Node*&lt;br/&gt;-rear : Node*&lt;hr size=&quot;1&quot;/&gt;+OrderQueue()&lt;br/&gt;+~OrderQueue()&lt;br/&gt;+isEmpty() : bool&lt;br/&gt;+enqueue(Order*) : void&lt;br/&gt;+dequeue() : Order*" vertex="1">
+          <mxGeometry height="165" width="230" x="654" y="69" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;OrderHeap&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;-heap : Order**&lt;br/&gt;-capacity : int&lt;br/&gt;-heapSize : int&lt;br/&gt;-type : OrderType&lt;hr size=&quot;1&quot;/&gt;+OrderHeap(OrderType, int capacity)&lt;br/&gt;+~OrderHeap()&lt;br/&gt;+insertOrder(Order*) : void&lt;br/&gt;+removeTop() : Order*&lt;br/&gt;+getTop() : Order*&lt;br/&gt;+heapifyUp() : void&lt;br/&gt;+heapifyDown() : void&lt;br/&gt;+isEmpty() : bool&lt;br/&gt;-hasHigherPriority(Order*, Order*) : bool&lt;br/&gt;-resize() : void" vertex="1">
+          <mxGeometry height="270" width="265" x="1019" y="-158" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;HashTable&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;-table[100] : Node*&lt;hr size=&quot;1&quot;/&gt;-hashFunction(int id) : int&lt;br/&gt;+insert(Order*) : void&lt;br/&gt;+search(int id) : Order*&lt;br/&gt;+displayUserOrders(User*) : void&lt;br/&gt;+remove(int id) : void&lt;br/&gt;+display() : void" vertex="1">
+          <mxGeometry height="185" width="240" x="173.5" y="-580" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;OrderLinkedList&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;-head : Node*&lt;br/&gt;-tail : Node*&lt;hr size=&quot;1&quot;/&gt;+OrderLinkedList()&lt;br/&gt;+empty() : bool&lt;br/&gt;+push_back(Order*) : void&lt;br/&gt;+search(int id) : Order*&lt;br/&gt;+forEach(Function) : void&lt;br/&gt;+destruct() : void&lt;br/&gt;+~OrderLinkedList()" vertex="1">
+          <mxGeometry height="195" width="240" x="669" y="-277" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;Trade&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;-tradeID : int&lt;br/&gt;-buyOrder : Order*&lt;br/&gt;-sellOrder : Order*&lt;br/&gt;-executionPrice : double&lt;br/&gt;-tradedShares : int&lt;br/&gt;-executionTime : time_t&lt;br/&gt;-tradeCounter : int (static)&lt;hr size=&quot;1&quot;/&gt;+Trade(...)&lt;br/&gt;+getTradeID() : int&lt;br/&gt;+getBuyOrder() : Order*&lt;br/&gt;+getSellOrder() : Order*&lt;br/&gt;+getExecutionPrice() : double&lt;br/&gt;+getTradedShares() : int&lt;br/&gt;+getExecutionTime() : time_t&lt;br/&gt;+displayTrade() : void" vertex="1">
+          <mxGeometry height="255" width="250" x="545" y="512" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;TradeLog&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;-head : Node*&lt;br/&gt;-tail : Node*&lt;hr size=&quot;1&quot;/&gt;+TradeLog()&lt;br/&gt;+~TradeLog()&lt;br/&gt;+isEmpty() : bool&lt;br/&gt;+push_back(Trade*) : void&lt;br/&gt;+display() : void&lt;br/&gt;+forEach(Function) : void" vertex="1">
+          <mxGeometry height="180" width="240" x="1024" y="556" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;b&gt;MatchingEngine&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;-buyHeap : OrderHeap*&lt;br/&gt;-sellHeap : OrderHeap*&lt;br/&gt;+tradeLog : TradeLog*&lt;hr size=&quot;1&quot;/&gt;+MatchingEngine()&lt;br/&gt;+~MatchingEngine()&lt;br/&gt;+restoreOpenOrder(Order*) : void&lt;br/&gt;+processOrder(Order*, HashTable*) : void&lt;br/&gt;+matchOrders(...) : void&lt;br/&gt;+executeTrade(...) : void&lt;br/&gt;+addTrade(Trade*) : void" vertex="1">
+          <mxGeometry height="225" width="280" x="1004" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;b&gt;FileHandler&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;-separator : char&lt;br/&gt;-userFilePath : string&lt;br/&gt;-orderFilePath : string&lt;br/&gt;-tradeFilePath : string&lt;hr size=&quot;1&quot;/&gt;+saveUsers(UserLinkedList&amp;) : void&lt;br/&gt;+saveOrders(OrderManager*) : void&lt;br/&gt;+saveTrades(OrderManager*) : void&lt;br/&gt;+saveData(...) : void&lt;br/&gt;+loadUsers(UserLinkedList&amp;) : void&lt;br/&gt;+loadOrders(...) : void&lt;br/&gt;+loadTrades(...) : void&lt;br/&gt;+loadData(...) : void" vertex="1">
+          <mxGeometry height="230" width="275" x="156" y="531" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;b&gt;StockExchange&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;-manager : OrderManager*&lt;br/&gt;-fileHandler : FileHandler&lt;hr size=&quot;1&quot;/&gt;+StockExchange()&lt;br/&gt;+~StockExchange()&lt;br/&gt;+displayMenu(User*&amp;, UserLinkedList&amp;) : void&lt;br/&gt;+displayOpenOrders() : void&lt;br/&gt;+displayTradeHistory() : void&lt;br/&gt;+loadData(UserLinkedList&amp;) : void&lt;br/&gt;+saveData(UserLinkedList&amp;) : void" vertex="1">
+          <mxGeometry height="215" width="295" x="143" y="842" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-17" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-2" style="endArrow=diamond;startArrow=none;endFill=1;html=1;" target="PAN8Gmcvrfty_oa6fMka-1" value="contains">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-18" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-3" style="endArrow=open;startArrow=diamond;startFill=0;endFill=1;html=1;" target="PAN8Gmcvrfty_oa6fMka-2" value="owns users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-19" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-6" style="endArrow=open;dashed=1;html=1;entryX=1;entryY=0.25;entryDx=0;entryDy=0;exitX=0;exitY=1;exitDx=0;exitDy=0;" target="PAN8Gmcvrfty_oa6fMka-2" value="references">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="155.5" y="169.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-20" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-6" style="endArrow=open;dashed=1;html=1;exitX=-0.002;exitY=0.179;exitDx=0;exitDy=0;exitPerimeter=0;" target="PAN8Gmcvrfty_oa6fMka-5" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-21" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-7" style="endArrow=open;dashed=1;html=1;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="PAN8Gmcvrfty_oa6fMka-6" value="stores pointers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="767.2" y="7.14" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-22" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-8" style="endArrow=open;dashed=1;html=1;entryX=1.003;entryY=0.676;entryDx=0;entryDy=0;entryPerimeter=0;" target="PAN8Gmcvrfty_oa6fMka-6" value="stores pointers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-23" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-9" style="endArrow=open;dashed=1;html=1;" target="PAN8Gmcvrfty_oa6fMka-6" value="stores pointers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-24" edge="1" parent="1" style="endArrow=diamond;endFill=1;html=1;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="PAN8Gmcvrfty_oa6fMka-6" value="owns orders">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="664" y="-163.25" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-25" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-14" style="endArrow=open;dashed=1;html=1;" target="PAN8Gmcvrfty_oa6fMka-6" value="buy and sell orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-26" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-12" style="endArrow=diamond;endFill=1;html=1;" target="PAN8Gmcvrfty_oa6fMka-11" value="owns trades">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-27" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-13" style="endArrow=diamond;endFill=1;html=1;" target="PAN8Gmcvrfty_oa6fMka-8" value="buy and sell heaps">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-28" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-13" style="endArrow=diamond;endFill=1;html=1;" target="PAN8Gmcvrfty_oa6fMka-12" value="trade history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-29" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-13" style="endArrow=open;dashed=1;html=1;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=-0.004;exitY=0.298;exitDx=0;exitDy=0;exitPerimeter=0;" target="PAN8Gmcvrfty_oa6fMka-9" value="uses">
+          <mxGeometry relative="1" x="-0.0003" as="geometry">
+            <Array as="points">
+              <mxPoint x="961" y="285" />
+              <mxPoint x="958" y="-437" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-30" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-14" style="endArrow=diamond;endFill=1;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=1.001;exitY=0.42;exitDx=0;exitDy=0;exitPerimeter=0;" target="PAN8Gmcvrfty_oa6fMka-7" value="owns">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="769" y="307.14" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-31" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-14" style="endArrow=diamond;endFill=1;html=1;" target="PAN8Gmcvrfty_oa6fMka-9" value="owns">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="85.23" y="330.5" />
+              <mxPoint x="85.23" y="-487.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-32" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-14" style="endArrow=diamond;endFill=1;html=1;" target="PAN8Gmcvrfty_oa6fMka-13" value="owns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-33" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-14" style="endArrow=diamond;endFill=1;html=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;exitX=1;exitY=0;exitDx=0;exitDy=0;" target="PAN8Gmcvrfty_oa6fMka-10" value="contains">
+          <mxGeometry relative="1" x="-0.0138" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="188" />
+              <mxPoint x="470" y="-130.75" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-34" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-15" style="endArrow=open;dashed=1;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1.003;entryY=0.952;entryDx=0;entryDy=0;entryPerimeter=0;" target="PAN8Gmcvrfty_oa6fMka-3" value="saves and loads">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-35" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-15" style="endArrow=open;dashed=1;html=1;" target="PAN8Gmcvrfty_oa6fMka-14" value="saves and loads">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-36" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-16" style="endArrow=diamond;endFill=1;html=1;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="PAN8Gmcvrfty_oa6fMka-14" value="owns">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="518.52" y="949.5" />
+              <mxPoint x="515" y="401.75" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-37" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-16" style="endArrow=diamond;endFill=1;html=1;" target="PAN8Gmcvrfty_oa6fMka-15" value="contains">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-38" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-4" style="endArrow=open;dashed=1;html=1;" target="PAN8Gmcvrfty_oa6fMka-16" value="uses">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-99.83" y="949.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-39" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-4" style="endArrow=open;dashed=1;html=1;" target="PAN8Gmcvrfty_oa6fMka-3" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-40" edge="1" parent="1" source="PAN8Gmcvrfty_oa6fMka-11" style="endArrow=open;dashed=1;html=1;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="PAN8Gmcvrfty_oa6fMka-14" value="">
+          <mxGeometry relative="1" x="-0.0187" as="geometry">
+            <Array as="points">
+              <mxPoint x="664.94" y="259.25" />
+            </Array>
+            <mxPoint x="779" y="660" as="sourcePoint" />
+            <mxPoint x="495" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PAN8Gmcvrfty_oa6fMka-14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;b&gt;OrderManager&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;+incomingOrders : OrderQueue*&lt;br/&gt;+orderTable : HashTable*&lt;br/&gt;+engine : MatchingEngine*&lt;br/&gt;+allOrders : OrderLinkedList&lt;hr size=&quot;1&quot;/&gt;+OrderManager()&lt;br/&gt;+~OrderManager()&lt;br/&gt;+restoreOrder(Order*) : void&lt;br/&gt;+placeBuyOrder(User*, double, int) : void&lt;br/&gt;+placeSellOrder(User*, double, int) : void&lt;br/&gt;+processPendingOrders() : void&lt;br/&gt;+cancelOrder(Order*) : bool&lt;br/&gt;+findOrder(int id) : Order*&lt;br/&gt;+findOrderInAllOrders(int id) : Order*" vertex="1">
+          <mxGeometry height="285" width="290" x="148.5" y="188" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
